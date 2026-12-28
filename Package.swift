@@ -12,6 +12,7 @@ let package = Package(
         .library(name: "SwiftXMP", targets: ["SwiftXMP"])
     ],
     targets: [
-        .target(name: "SwiftXMP")
+        .target(name: "SwiftXMP"),
+        .testTarget(name: "SwiftXMPTests", dependencies: ["SwiftXMP"])
     ]
 )
