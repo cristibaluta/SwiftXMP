@@ -111,4 +111,13 @@ struct KnownIssuesTests {
         }
     }
 
+    // MARK: Decided behaviour changes (plan §8)
+
+    @Test func missingRatingIsNil() throws {
+        let m = try #require(XmpParser.parseMetadata(from: Fixtures.bare))
+        withKnownIssue("Missing rating reads as 0; decided: nil") {
+            #expect(m.rating == nil)
+            #expect(XmpParser.extractRating(from: Fixtures.bare) == nil)
+        }
+    }
 }

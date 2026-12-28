@@ -67,12 +67,6 @@ struct ParseMetadataTests {
         #expect(XmpParser.parseMetadata(from: "") == nil)
     }
 
-    // Current behaviour the app relies on: no rating attribute means 0, not nil.
-    @Test func missingRatingIsZero() throws {
-        let m = try #require(XmpParser.parseMetadata(from: Fixtures.bare))
-        #expect(m.rating == 0)
-    }
-
     @Test(arguments: [-1, 0, 1, 2, 3, 4, 5])
     func readsEveryRatingValue(_ rating: Int) throws {
         let m = try #require(XmpParser.parseMetadata(from: Fixtures.sidecar(#"xmp:Rating="\#(rating)""#)))
@@ -107,7 +101,6 @@ struct ParseMetadataTests {
     @Test func extractRatingMatchesParseMetadata() {
         #expect(XmpParser.extractRating(from: Fixtures.cameraRaw) == 4)
         #expect(XmpParser.extractRating(from: Fixtures.imagin) == 3)
-        #expect(XmpParser.extractRating(from: Fixtures.bare) == 0)
     }
 
     @Test func extractLabelMatchesParseMetadata() {
