@@ -1,0 +1,17 @@
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about=""
+    xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmp:Label="Tom &amp; &quot;Jerry&quot; &lt;3"
+   xmp:Nickname='single &apos;quoted&apos;'
+   xmp:CreatorTool="Café 📷 &#x1F305; &#169;">
+   <dc:title>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default">Straße &amp; 東京</rdf:li>
+    </rdf:Alt>
+   </dc:title>
+   <dc:description><![CDATA[a <b>raw</b> note]]></dc:description>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>

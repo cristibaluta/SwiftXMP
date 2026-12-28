@@ -8,19 +8,20 @@
 import Foundation
 
 public struct XmpMetadata: Equatable, Hashable, Sendable {
-    public let label: String?
-    public let rating: Int?
-    public let creator: String?
-    public let rights: String?
-    public let createDate: String?
-    public let modifyDate: String?
-    public let cameraModel: String?
-    public let lens: String?
-    public let focalLength: String?
-    public let aperture: String?
-    public let shutterSpeed: String?
-    public let iso: String?
-    public let exposureBias: String?
+    public var label: String?
+    public var rating: Int?
+    public var creator: String?
+    public var rights: String?
+    public var createDate: String?
+    public var modifyDate: String?
+    public var cameraModel: String?
+    public var lens: String?
+    public var focalLength: String?
+    public var aperture: String?
+    public var shutterSpeed: String?
+    public var iso: String?
+    public var exposureBias: String?
+    /// True when the file has Camera Raw settings. Read-only: ignored when assigned to `XMPDocument.metadata`.
     public let hasEdits: Bool
 
     public init(label: String?,

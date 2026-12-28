@@ -2,11 +2,10 @@ import Foundation
 import Testing
 @testable import SwiftXMP
 
-/// One test per problem in section 2 of SwiftXMP_Plan.md.
-/// Each asserts the correct behaviour inside `withKnownIssue`, so it passes while the bug exists.
-/// When the refactor fixes a bug, its test fails with "known issue was not recorded": remove the wrapper then.
-@Suite("Known issues (plan §2)")
-struct KnownIssuesTests {
+/// One test per problem in section 2 of SwiftXMP_Plan.md, fixed by the XMPDocument rewrite.
+/// Bugs that still exist stay inside `withKnownIssue`; remove the wrapper when they are fixed.
+@Suite("Regressions (plan §2)")
+struct RegressionTests {
 
     @Test func readsOnlyFirstDescription() throws {
         let xmp = """
@@ -19,10 +18,8 @@ struct KnownIssuesTests {
             """
         let m = try #require(XmpParser.parseMetadata(from: xmp))
         #expect(m.cameraModel == "E-M1")
-        withKnownIssue("Only the first rdf:Description is read") {
-            #expect(m.rating == 3)
-            #expect(m.label == "Red")
-        }
+        #expect(m.rating == 3)
+        #expect(m.label == "Red")
     }
 
     @Test func ignoresElementForm() throws {
@@ -32,10 +29,8 @@ struct KnownIssuesTests {
                <xmp:Label>Red</xmp:Label>
             """)
         let m = try #require(XmpParser.parseMetadata(from: xmp))
-        withKnownIssue("Rating and label are read from attributes only") {
-            #expect(m.rating == 3)
-            #expect(m.label == "Red")
-        }
+        #expect(m.rating == 3)
+        #expect(m.label == "Red")
     }
 
     @Test func utf16LengthMismatchDropsAttributes() {
@@ -46,11 +41,9 @@ struct KnownIssuesTests {
         let xmp = Fixtures.sidecar(#"xmp:Label="\#(emoji)" xmp:Rating="1""#,
                                    body: "\n   <xmp:Nickname>\(padding)</xmp:Nickname>")
         let result = XmpParser.updateRating(in: xmp, rating: 4)
-        withKnownIssue("Regex ranges use String.count instead of UTF-16 length") {
-            #expect(XmpParser.extractRating(from: result) == 4)
-            #expect(XmpParser.extractLabel(from: result) == emoji)
-            #expect(isRecentISODate(attributeValue("xmp:MetadataDate", in: result)))
-        }
+        #expect(XmpParser.extractRating(from: result) == 4)
+        #expect(XmpParser.extractLabel(from: result) == emoji)
+        #expect(isRecentISODate(attributeValue("xmp:MetadataDate", in: result)))
     }
 
     @Test func selfClosingDescriptionBreaksOnEdit() {
@@ -62,42 +55,33 @@ struct KnownIssuesTests {
             </x:xmpmeta>
             """
         let result = XmpParser.replaceLabel(in: xmp, newLabel: "Red")
-        withKnownIssue("Self-closing rdf:Description becomes invalid XML") {
-            #expect(isWellFormedXML(result))
-            #expect(XmpParser.extractLabel(from: result) == "Red")
-        }
+        #expect(isWellFormedXML(result))
+        #expect(XmpParser.extractLabel(from: result) == "Red")
     }
 
     @Test func rewritesRdfAbout() {
         let xmp = Fixtures.imagin.replacingOccurrences(of: #"rdf:about="""#, with: #"rdf:about="uuid:1234""#)
         let result = XmpParser.updateRating(in: xmp, rating: 5)
-        withKnownIssue("rdf:about is forced to empty") {
-            #expect(attributeValue("rdf:about", in: result) == "uuid:1234")
-        }
+        #expect(attributeValue("rdf:about", in: result) == "uuid:1234")
     }
 
     @Test func reordersUntouchedAttributes() throws {
         let result = XmpParser.updateRating(in: Fixtures.cameraRaw, rating: 1)
         let model = try #require(result.range(of: "tiff:Model="))
         let lens = try #require(result.range(of: "aux:Lens="))
-        withKnownIssue("Attributes of rdf:Description are re-sorted") {
-            #expect(model.lowerBound < lens.lowerBound)
-        }
+        #expect(model.lowerBound < lens.lowerBound)
     }
 
     @Test func replaceLabelDoesNotEscape() {
         let result = XmpParser.replaceLabel(in: Fixtures.imagin, newLabel: #"Tom & "Jerry""#)
-        withKnownIssue("Label is inserted without XML escaping") {
-            #expect(isWellFormedXML(result))
-        }
+        #expect(isWellFormedXML(result))
+        #expect(XmpParser.extractLabel(from: result) == #"Tom & "Jerry""#)
     }
 
     @Test func escapedLabelIsNotUnescapedOnRead() {
         let result = XmpParser.updateLabel(in: Fixtures.imagin, label: "R&D")
         #expect(isWellFormedXML(result))
-        withKnownIssue("Attribute values are returned without XML unescaping") {
-            #expect(XmpParser.extractLabel(from: result) == "R&D")
-        }
+        #expect(XmpParser.extractLabel(from: result) == "R&D")
     }
 
     @Test func defaultCameraRawSettingsCountAsEdits() throws {
@@ -115,9 +99,7 @@ struct KnownIssuesTests {
 
     @Test func missingRatingIsNil() throws {
         let m = try #require(XmpParser.parseMetadata(from: Fixtures.bare))
-        withKnownIssue("Missing rating reads as 0; decided: nil") {
-            #expect(m.rating == nil)
-            #expect(XmpParser.extractRating(from: Fixtures.bare) == nil)
-        }
+        #expect(m.rating == nil)
+        #expect(XmpParser.extractRating(from: Fixtures.bare) == nil)
     }
 }

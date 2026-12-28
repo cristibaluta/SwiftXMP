@@ -2,8 +2,6 @@ import Foundation
 import Testing
 @testable import SwiftXMP
 
-// `XmpParser.parseDate` only exists on macOS today. Remove the #if once it moves to shared code (X2).
-#if os(macOS)
 @Suite("Parse date")
 struct ParseDateTests {
 
@@ -57,4 +55,3 @@ struct ParseDateTests {
         #expect(abs(date?.timeIntervalSinceNow ?? .infinity) < 120)
     }
 }
-#endif

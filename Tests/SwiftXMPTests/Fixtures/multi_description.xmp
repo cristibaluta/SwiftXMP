@@ -1,0 +1,15 @@
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about="uuid:faf5bdd5-ba3d-11da-ad31-d33d75182f1b"
+    xmlns:tiff="http://ns.adobe.com/tiff/1.0/"
+   tiff:Make="OLYMPUS"
+   tiff:Model="E-M1"/>
+  <rdf:Description rdf:about="uuid:faf5bdd5-ba3d-11da-ad31-d33d75182f1b"
+    xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+   xmp:Rating="2"/>
+  <rdf:Description rdf:about="uuid:faf5bdd5-ba3d-11da-ad31-d33d75182f1b"
+    xmlns:aux="http://ns.adobe.com/exif/1.0/aux/">
+   <aux:Lens>M.12-40mm F2.8</aux:Lens>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>

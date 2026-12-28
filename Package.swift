@@ -13,6 +13,6 @@ let package = Package(
     ],
     targets: [
         .target(name: "SwiftXMP"),
-        .testTarget(name: "SwiftXMPTests", dependencies: ["SwiftXMP"])
+        .testTarget(name: "SwiftXMPTests", dependencies: ["SwiftXMP"], resources: [.copy("Fixtures")])
     ]
 )

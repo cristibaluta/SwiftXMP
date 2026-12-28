@@ -1,0 +1,34 @@
+<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="XMP Core 5.4.0">
+   <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+      <rdf:Description rdf:about=""
+            xmlns:xap="http://ns.adobe.com/xap/1.0/"
+            xmlns:tiff="http://ns.adobe.com/tiff/1.0/"
+            xmlns:exif="http://ns.adobe.com/exif/1.0/"
+            xmlns:dc="http://purl.org/dc/elements/1.1/">
+         <xap:Rating>4</xap:Rating>
+         <xap:Label>Green</xap:Label>
+         <xap:CreateDate>2021-05-01T09:30:00</xap:CreateDate>
+         <tiff:Model>X-T4</tiff:Model>
+         <exif:FNumber>28/10</exif:FNumber>
+         <exif:ISOSpeedRatings>
+            <rdf:Seq>
+               <rdf:li>160</rdf:li>
+            </rdf:Seq>
+         </exif:ISOSpeedRatings>
+         <dc:subject>
+            <rdf:Bag>
+               <rdf:li>street</rdf:li>
+               <rdf:li>night</rdf:li>
+            </rdf:Bag>
+         </dc:subject>
+         <dc:rights>
+            <rdf:Alt>
+               <rdf:li xml:lang="en-US">Jane Doe</rdf:li>
+               <rdf:li xml:lang="x-default">© Jane Doe</rdf:li>
+            </rdf:Alt>
+         </dc:rights>
+      </rdf:Description>
+   </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>
