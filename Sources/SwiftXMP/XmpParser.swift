@@ -22,7 +22,9 @@ public class XmpParser {
 
     /// Set the rating. Unparseable content is returned unchanged.
     public static func updateRating(in xmpContent: String, rating: Int) -> String {
-        edit(xmpContent) { $0.rating = rating }
+        edit(xmpContent) {
+            $0.rating = rating
+        }
     }
 
     /// The xmp:Label value.
@@ -32,7 +34,9 @@ public class XmpParser {
 
     /// Set the label; nil or empty removes it. Unparseable content is returned unchanged.
     public static func updateLabel(in xmpContent: String, label: String?) -> String {
-        edit(xmpContent) { $0.label = (label?.isEmpty ?? true) ? nil : label }
+        edit(xmpContent) {
+            $0.label = (label?.isEmpty ?? true) ? nil : label
+        }
     }
 
     /// Edit the label in place. Nil empties an existing label and does nothing when there is none.
@@ -94,13 +98,18 @@ public class XmpParser {
     // MARK: - Private
 
     private static func document(_ xmpContent: String) -> XMPDocument? {
-        guard !xmpContent.isEmpty else { return nil }
+        guard !xmpContent.isEmpty else {
+            return nil
+        }
         return try? XMPDocument(data: Data(xmpContent.utf8))
     }
 
     private static func edit(_ xmpContent: String, _ change: (inout XmpMetadata) -> Void) -> String {
-        guard var document = document(xmpContent) else { return xmpContent }
+        guard var document = document(xmpContent) else {
+            return xmpContent
+        }
         change(&document.metadata)
+
         return String(decoding: document.serialized(), as: UTF8.self)
     }
 }

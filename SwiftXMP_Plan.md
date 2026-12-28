@@ -319,7 +319,7 @@ Run `swift test` on macOS and the same suite on an iOS simulator with `xcodebuil
 | X0 | Create the package, add fixtures, add tests for current behaviour | Done: passes on macOS; compiles for iOS |
 | X1 | Parser (tokenizer, tree, RDF layer, `XMPValue` dictionaries) and patching writer | Done: round-trip, properties and save-case tests pass on all fixtures |
 | X2 | `XmpMetadata` get and set for every current field; `XmpParser` rewritten as a wrapper over `XMPDocument` | Done: 105 tests pass on macOS, builds for iOS; known issues except `hasEdits` resolved |
-| X3 | Imagin Raw uses the package's `XmpParser`; delete the app's copy and the label regex in `PhotoMetadataService` | App behaves as before on macOS (unrated files now `nil`); ratings and labels now parse on iOS |
+| X3 | Imagin Raw uses the package's `XmpParser`; delete the app's copy and the label regex in `PhotoMetadataService` | macOS done: app links local `../SwiftXMP`, copy and regex deleted, builds; rating call sites already treat `nil` as unrated; sidecars are read and written as `Data` through `XMPDocument` (UTF-16 works, no re-parse after save). iOS: app target does not build for reasons unrelated to XMP (`PhotoItem.toDelete` in `IosThumbCell`, main-actor `UIScreen` use in `HDRImageDecoder`) |
 | X4 | `DevelopSettings`, curves, Look, Preset, default detection | Default tests pass; edited badge uses `isDefault` |
 | X5 | Table decode, encode, `.cube` | Table tests pass |
 | X6 | `.acr` read, then write | Camera Raw opens our files |
