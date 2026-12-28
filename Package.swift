@@ -1,0 +1,17 @@
+// swift-tools-version: 6.0
+
+import PackageDescription
+
+let package = Package(
+    name: "SwiftXMP",
+    platforms: [
+        .macOS("14.6"),
+        .iOS("17.6")
+    ],
+    products: [
+        .library(name: "SwiftXMP", targets: ["SwiftXMP"])
+    ],
+    targets: [
+        .target(name: "SwiftXMP")
+    ]
+)
