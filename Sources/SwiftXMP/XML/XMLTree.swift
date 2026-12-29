@@ -13,6 +13,8 @@ public enum XMPError: Error, Equatable, Sendable {
     case invalidTable(reason: String)
     /// `.cube` text that can't be converted to a table.
     case invalidCube(reason: String)
+    /// An `.acr` file with a layout we don't recognise.
+    case invalidACR(reason: String)
 }
 
 enum XMLNamespaceURI {

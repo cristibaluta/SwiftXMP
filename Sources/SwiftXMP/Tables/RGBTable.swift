@@ -86,7 +86,12 @@ public struct RGBTable: Equatable, Sendable {
 
     /// Decodes a `crs:Table_<ID>` value.
     public init(adobeEncoded string: String) throws {
-        let bytes = try Base85.decode(string)
+        try self.init(adobeBytes: Base85.decode(string))
+    }
+
+    /// Decodes the bytes behind a `crs:Table_<ID>` value, which is also how `.acr` files store tables:
+    /// uncompressed size as UInt32 LE, then a zlib stream.
+    init(adobeBytes bytes: [UInt8]) throws {
         guard bytes.count > 4 else {
             throw XMPError.invalidTable(reason: "too short")
         }
