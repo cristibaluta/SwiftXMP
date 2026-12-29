@@ -221,12 +221,21 @@ extension XMPDocument {
     public func isDefault(for kind: FileKind) -> Bool   // .raw or .rendered
 }
 
-public struct RGBTable: Sendable {
+public struct RGBTable: Equatable, Sendable {
+    public init(divisions: Int, samples: [UInt16], primaries:gamma:gamut:minAmount:maxAmount:) throws
+    public static func identity(divisions: Int = 32) throws -> RGBTable
+    public subscript(r: Int, g: Int, b: Int) -> (red: UInt16, green: UInt16, blue: UInt16)
     public init(adobeEncoded: String) throws
     public func adobeEncoded() throws -> String
     public var fingerprint: String { get }       // MD5 of the record
-    public init(cube: Data, primaries: Primaries, gamma: Gamma) throws
-    public func cubeData() -> Data               // input for SwiftCube
+    public init(cube: Data, primaries: Primaries, gamma: Gamma, gamut: Gamut = .clip) throws
+    public func cubeData(title: String? = nil) -> Data   // input for SwiftCube
+}
+
+extension XMPDocument {
+    public var rgbTableIDs: [String] { get }
+    public func rgbTable(id: String) throws -> RGBTable?
+    @discardableResult public mutating func addRGBTable(_: RGBTable) throws -> String  // sets crs:Table_<fingerprint>
 }
 
 public struct ACRFile: Sendable {
@@ -258,10 +267,11 @@ Rules:
 
 **Decode** (tested in Python on your Polaroid file): base85 text → uncompressed size + zlib stream → binary record. The field layout is in section 5.1 of `Imagin_Editor_Plan.md`.
 
-**Encode** is the reverse:
-- `Compression` produces raw deflate, so add the zlib header and Adler-32 checksum.
-- The compressed bytes may differ from Adobe's. The ID is the MD5 of the uncompressed record, so it stays the same.
-- Store samples as differences from identity.
+**Encode** is the reverse (implemented in X5):
+- zlib `compress2` at the default level (6) reproduces Adobe's compressed bytes exactly, so a table read from Camera Raw re-encodes byte for byte.
+- Store samples as differences from identity. Identity for index i is `(i * 65535 + divisions / 2) / (divisions - 1)`, verified against a real 32-point table. That formula overflows 16 bits for 2 divisions, so the accepted range is 3...64.
+- Record tail: primaries, gamma, gamut (UInt32), then min and max amount (Float64; Camera Raw writes 0 and 2). Older records without the tail read with those defaults.
+- **Open point:** whether Camera Raw accepts tables larger than 32 divisions. We don't resample.
 
 **Identify tables by the MD5 of their content.** Your preset declares a different ID from its content, and Camera Raw uses the content MD5. Keep the declared ID as an alias so the file still resolves.
 
@@ -321,7 +331,7 @@ Run `swift test` on macOS and the same suite on an iOS simulator with `xcodebuil
 | X2 | `XmpMetadata` get and set for every current field; `XmpParser` rewritten as a wrapper over `XMPDocument` | Done: 105 tests pass on macOS, builds for iOS; known issues except `hasEdits` resolved |
 | X3 | Imagin Raw uses the package's `XmpParser`; delete the app's copy and the label regex in `PhotoMetadataService` | macOS done: app links local `../SwiftXMP`, copy and regex deleted, builds; rating call sites already treat `nil` as unrated; sidecars are read and written as `Data` through `XMPDocument` (UTF-16 works, no re-parse after save). iOS: app target does not build for reasons unrelated to XMP (`PhotoItem.toDelete` in `IosThumbCell`, main-actor `UIScreen` use in `HDRImageDecoder`) |
 | X4 | `DevelopSettings`, curves, Look, Preset, default detection | Default tests pass; edited badge uses `isDefault` |
-| X5 | Table decode, encode, `.cube` | Table tests pass |
+| X5 | Table decode, encode, `.cube` | Done: `TableTests.swift` passes, including a reference encoding computed independently in Python. The real Camera Raw look in `Tests/SwiftXMPTests/xmps/DSC09536.xmp` (git-ignored: RNI copyright and personal name) decodes, re-encodes byte for byte and converts to `.cube`; those tests skip when the file is absent |
 | X6 | `.acr` read, then write | Camera Raw opens our files |
 | X7 | README and API docs | Editor work can start |
 

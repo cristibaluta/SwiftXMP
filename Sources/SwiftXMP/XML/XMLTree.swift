@@ -9,6 +9,10 @@ public enum XMPError: Error, Equatable, Sendable {
     case malformed(offset: Int, reason: String)
     /// Well-formed XML without an `rdf:RDF` element.
     case notXMP
+    /// A `crs:Table_` value that can't be decoded, or a table with an unsupported layout.
+    case invalidTable(reason: String)
+    /// `.cube` text that can't be converted to a table.
+    case invalidCube(reason: String)
 }
 
 enum XMLNamespaceURI {

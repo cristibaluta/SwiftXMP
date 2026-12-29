@@ -1,0 +1,3 @@
+# Local-only samples: copyrighted looks and personal data. Tests skip when they are missing.
+*
+!.gitignore

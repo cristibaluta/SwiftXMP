@@ -13,6 +13,9 @@ let package = Package(
     ],
     targets: [
         .target(name: "SwiftXMP"),
-        .testTarget(name: "SwiftXMPTests", dependencies: ["SwiftXMP"], resources: [.copy("Fixtures")])
+        .testTarget(name: "SwiftXMPTests",
+                    dependencies: ["SwiftXMP"],
+                    exclude: ["xmps"], // local-only samples, see xmps/.gitignore
+                    resources: [.copy("Fixtures")])
     ]
 )
