@@ -43,8 +43,8 @@ public struct Look: Equatable, Sendable {
 }
 
 extension XMPDocument {
-    /// The look applied to the photo, from `crs:Look`. Read-only for now: applying looks comes with
-    /// the preset library.
+    /// The look applied to the photo, from `crs:Look`. Change it with `applyLook(_:amount:)`,
+    /// `setLookAmount(_:)` or `apply(_:lookPreset:)`.
     public var look: Look? {
         self[.crs, "Look"].flatMap(Look.init)
     }

@@ -15,6 +15,8 @@ public enum XMPError: Error, Equatable, Sendable {
     case invalidCube(reason: String)
     /// An `.acr` file with a layout we don't recognise.
     case invalidACR(reason: String)
+    /// An XMP file that isn't a Camera Raw preset.
+    case notPreset
 }
 
 enum XMLNamespaceURI {
